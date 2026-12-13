@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html, body {
+  background: #FAFAFA;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+* { -webkit-tap-highlight-color: transparent; }
+
+@layer components {
+  .card  { @apply bg-surface border border-hairline rounded-xl2; }
+  .label { @apply text-2xs uppercase tracking-[0.08em] text-muted font-semibold; }
+  .num   { @apply font-mono tabular-nums tracking-tight; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl2 font-semibold
+           text-[15px] transition-[transform,background-color,border-color] duration-150
+           active:scale-[0.985] disabled:opacity-35 disabled:active:scale-100;
+  }
+  .btn-cta   { @apply btn bg-crimson text-white hover:bg-[#B01F2E]; }
+  .btn-dark  { @apply btn bg-ink text-white hover:bg-black; }
+  .btn-ghost { @apply btn bg-surface border border-hairline text-ink hover:border-ink/25 font-medium; }
+
+  .field {
+    @apply w-full h-12 px-4 rounded-xl2 bg-surface border border-hairline text-[15px]
+           outline-none transition-colors placeholder:text-muted/55 focus:border-ink/40;
+  }
+
+  /* segmented pill selector */
+  .segment     { @apply flex p-1 bg-[#F2F2F2] rounded-full; }
+  .segment-opt { @apply flex-1 h-10 rounded-full text-[14px] font-medium text-muted
+                        transition-colors duration-150; }
+  .segment-on  { @apply bg-surface text-ink shadow-soft; }
+
+  /* live status badge — the only amber on the page */
+  .badge-live {
+    @apply inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-amberBg
+           text-amber text-2xs font-semibold uppercase;
+  }
+
+  /*
+   * The single carnival detail: a perforated ticket stub.
+   * Notches are radial-gradient cut-outs in the canvas colour — no extra DOM.
+   */
+  .ticket-stub {
+    background:
+      radial-gradient(circle at left   center, #FAFAFA 7px, transparent 7.5px),
+      radial-gradient(circle at right  center, #FAFAFA 7px, transparent 7.5px),
+      #FFFFFF;
+    border: 1px solid #EAEAEA;
+    border-radius: 12px;
+  }
+  .ticket-perf {
+    background-image: linear-gradient(to bottom, #EAEAEA 50%, transparent 50%);
+    background-size: 1px 7px;
+    background-repeat: repeat-y;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #F1F1F1 25%, #F8F8F8 50%, #F1F1F1 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
