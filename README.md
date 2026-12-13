@@ -42,6 +42,36 @@ Counter polls every 4s: one tap per stage, print-file download, walk-in modal.
 Analytics aggregates sell-through by product, design category, size, colour and
 event, and exports the OG Club list as CSV.
 
+## Deploying to Vercel
+
+1. Import the repo, framework preset Next.js, no build overrides needed.
+2. Add these in Settings, Environment Variables, for Production and Preview both:
+
+```
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+NEXT_PUBLIC_RAZORPAY_KEY_ID
+NEXT_PUBLIC_BRAND_HANDLE
+NEXT_PUBLIC_EVENT_NAME
+SUPABASE_SERVICE_ROLE_KEY
+FAL_KEY
+RAZORPAY_KEY_ID
+RAZORPAY_KEY_SECRET
+COUNTER_PIN
+```
+
+3. Redeploy.
+
+The build itself no longer needs any of them. Supabase, Razorpay and the counter
+PIN are all constructed on first request, not at module scope, because Next's
+"collect page data" step imports every route file during `next build`. A client
+built at module scope throws `supabaseUrl is required` there and fails the whole
+build, which is what happened on the first deploy. Every API route is also
+`export const dynamic = 'force-dynamic'`, so nothing is prerendered.
+
+Without the env vars the site builds and serves, but any route that touches
+Supabase, fal.ai or Razorpay returns a 500 saying what is unset.
+
 ## Security
 - `FAL_KEY`, `RAZORPAY_KEY_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, `COUNTER_PIN`
   are server-only. Nothing sensitive is `NEXT_PUBLIC_`.

@@ -4,6 +4,7 @@ import { isCounterAuthed } from '@/lib/counter-auth';
 import { PRODUCTS } from '@/lib/constants';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 /** Walk-in / offline-fallback order. Issues a token immediately. */
 export async function POST(req: NextRequest) {
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
   const total = product.price * qty;
   const advance = b.advancePaid === false ? 0 : product.advance * qty;
 
-  const { data: order, error } = await supabaseAdmin
+  const { data: order, error } = await supabaseAdmin()
     .from('orders')
     .insert({
       customer_name: name,
@@ -42,9 +43,9 @@ export async function POST(req: NextRequest) {
 
   if (error || !order) return NextResponse.json({ error: 'Insert failed.' }, { status: 500 });
 
-  await supabaseAdmin.from('order_contacts').insert({ order_id: order.id, phone });
+  await supabaseAdmin().from('order_contacts').insert({ order_id: order.id, phone });
 
-  const { data: token, error: tErr } = await supabaseAdmin.rpc('issue_token', {
+  const { data: token, error: tErr } = await supabaseAdmin().rpc('issue_token', {
     p_order_id: order.id,
     p_first_name: name,
   });

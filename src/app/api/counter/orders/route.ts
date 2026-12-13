@@ -10,7 +10,7 @@ export async function GET() {
 
   const today = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
 
-  const { data: orders, error } = await supabaseAdmin
+  const { data: orders, error } = await supabaseAdmin()
     .from('orders')
     .select('*')
     .eq('order_date', today)
@@ -20,7 +20,7 @@ export async function GET() {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
   const ids = (orders ?? []).map((o) => o.id);
-  const { data: contacts } = await supabaseAdmin
+  const { data: contacts } = await supabaseAdmin()
     .from('order_contacts').select('*').in('order_id', ids.length ? ids : ['none']);
 
   const map = new Map((contacts ?? []).map((c) => [c.order_id, c]));

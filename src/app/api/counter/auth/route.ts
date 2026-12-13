@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { COUNTER_COOKIE, counterToken } from '@/lib/counter-auth';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   const { pin } = await req.json();

@@ -3,6 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { isCounterAuthed } from '@/lib/counter-auth';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   if (!isCounterAuthed()) return NextResponse.json({ error: 'Locked' }, { status: 401 });
@@ -20,7 +21,7 @@ export async function POST(req: NextRequest) {
         ? { status: 'done' as const, stage: 5 }
         : { stage };
 
-  const { error } = await supabaseAdmin.from('orders').update(patch).eq('id', orderId);
+  const { error } = await supabaseAdmin().from('orders').update(patch).eq('id', orderId);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ok: true });
 }

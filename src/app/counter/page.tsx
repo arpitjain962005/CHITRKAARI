@@ -176,8 +176,8 @@ function ManualModal({ onClose }: { onClose: () => void }) {
   async function upload(file: File) {
     setUploading(true);
     const path = `walkin/${Date.now()}-${file.name.replace(/[^\w.-]/g, '')}`;
-    const { error } = await supabaseBrowser.storage.from('uploads').upload(path, file, { upsert: true });
-    if (!error) setDesignUrl(supabaseBrowser.storage.from('uploads').getPublicUrl(path).data.publicUrl);
+    const { error } = await supabaseBrowser().storage.from('uploads').upload(path, file, { upsert: true });
+    if (!error) setDesignUrl(supabaseBrowser().storage.from('uploads').getPublicUrl(path).data.publicUrl);
     else setErr('Upload failed.');
     setUploading(false);
   }

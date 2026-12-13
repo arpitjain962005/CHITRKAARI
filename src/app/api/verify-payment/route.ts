@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
 
     if (!ok) return NextResponse.json({ error: 'Signature mismatch.' }, { status: 400 });
 
-    const { data: order } = await supabaseAdmin
+    const { data: order } = await supabaseAdmin()
       .from('orders')
       .select('id, customer_name, token, razorpay_order_id')
       .eq('id', orderId)
@@ -36,11 +37,11 @@ export async function POST(req: NextRequest) {
     if (!order || order.razorpay_order_id !== razorpay_order_id)
       return NextResponse.json({ error: 'Order mismatch.' }, { status: 400 });
 
-    await supabaseAdmin.from('orders')
+    await supabaseAdmin().from('orders')
       .update({ razorpay_payment_id })
       .eq('id', orderId);
 
-    const { data: token, error } = await supabaseAdmin.rpc('issue_token', {
+    const { data: token, error } = await supabaseAdmin().rpc('issue_token', {
       p_order_id: orderId,
       p_first_name: order.customer_name,
     });

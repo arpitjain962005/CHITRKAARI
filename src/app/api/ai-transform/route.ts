@@ -3,6 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { AI_STYLES, MAX_PREVIEWS, StyleId } from '@/lib/constants';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const FAL_MODEL = 'fal-ai/flux/dev/image-to-image';
@@ -29,9 +30,9 @@ export async function POST(req: NextRequest) {
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
     const [{ count: sessionCount }, { count: ipCount }] = await Promise.all([
-      supabaseAdmin.from('ai_usage').select('*', { count: 'exact', head: true })
+      supabaseAdmin().from('ai_usage').select('*', { count: 'exact', head: true })
         .eq('session_id', sessionId).gte('created_at', since),
-      supabaseAdmin.from('ai_usage').select('*', { count: 'exact', head: true })
+      supabaseAdmin().from('ai_usage').select('*', { count: 'exact', head: true })
         .eq('ip', ip).gte('created_at', since),
     ]);
 
@@ -72,14 +73,14 @@ export async function POST(req: NextRequest) {
     // ---- mirror into our own bucket so the counter always has the file ---
     const bin = await (await fetch(outUrl)).arrayBuffer();
     const path = `ai/${sessionId}/${Date.now()}-${style}.png`;
-    const { error: upErr } = await supabaseAdmin.storage
+    const { error: upErr } = await supabaseAdmin().storage
       .from('uploads')
       .upload(path, bin, { contentType: 'image/png', upsert: true });
     if (upErr) console.error('storage mirror failed', upErr);
 
-    const stored = supabaseAdmin.storage.from('uploads').getPublicUrl(path).data.publicUrl;
+    const stored = supabaseAdmin().storage.from('uploads').getPublicUrl(path).data.publicUrl;
 
-    await supabaseAdmin.from('ai_usage').insert({ session_id: sessionId, ip, style });
+    await supabaseAdmin().from('ai_usage').insert({ session_id: sessionId, ip, style });
 
     return NextResponse.json({
       url: upErr ? outUrl : stored,

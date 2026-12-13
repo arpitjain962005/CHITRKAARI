@@ -16,7 +16,7 @@ export default function TrackPage({ params }: { params: { token: string } }) {
   const celebrated = useRef(false);
 
   const loadAhead = useCallback(async (o: OrderRow) => {
-    const { count } = await supabaseBrowser
+    const { count } = await supabaseBrowser()
       .from('orders').select('id', { count: 'exact', head: true })
       .eq('order_date', o.order_date).eq('status', 'paid_advance')
       .gte('stage', 1).lte('stage', 4).lt('created_at', o.created_at);
@@ -28,7 +28,7 @@ export default function TrackPage({ params }: { params: { token: string } }) {
   useEffect(() => {
     let active = true;
     const fetchOrder = async () => {
-      const { data } = await supabaseBrowser.from('orders').select('*').eq('token', token).single();
+      const { data } = await supabaseBrowser().from('orders').select('*').eq('token', token).single();
       if (!active) return;
       if (!data) { setNotFound(true); return; }
       setOrder(data as OrderRow);
@@ -36,7 +36,7 @@ export default function TrackPage({ params }: { params: { token: string } }) {
     };
     fetchOrder();
 
-    const channel = supabaseBrowser
+    const channel = supabaseBrowser()
       .channel(`order-${token}`)
       .on('postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'orders', filter: `token=eq.${token}` },
@@ -48,7 +48,7 @@ export default function TrackPage({ params }: { params: { token: string } }) {
 
     // safety net for patchy venue wifi dropping the socket
     const poll = setInterval(fetchOrder, 15000);
-    return () => { active = false; supabaseBrowser.removeChannel(channel); clearInterval(poll); };
+    return () => { active = false; supabaseBrowser().removeChannel(channel); clearInterval(poll); };
   }, [token, loadAhead]);
 
   const stage = order?.stage ?? 0;

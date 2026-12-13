@@ -11,11 +11,11 @@ const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 export async function GET() {
   if (!isCounterAuthed()) return NextResponse.json({ error: 'Locked' }, { status: 401 });
 
-  const { data: contacts } = await supabaseAdmin
+  const { data: contacts } = await supabaseAdmin()
     .from('order_contacts').select('order_id, phone, instagram').eq('founders_club', true);
 
   const ids = (contacts ?? []).map((c) => c.order_id);
-  const { data: orders } = await supabaseAdmin
+  const { data: orders } = await supabaseAdmin()
     .from('orders')
     .select('id, token, customer_name, product_name, base_color, size, design_category, total_amount, created_at')
     .in('id', ids.length ? ids : ['00000000-0000-0000-0000-000000000000'])

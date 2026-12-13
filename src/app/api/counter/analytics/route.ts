@@ -20,11 +20,11 @@ function tally(rows: any[], key: string): Bucket {
 export async function GET() {
   if (!isCounterAuthed()) return NextResponse.json({ error: 'Locked' }, { status: 401 });
 
-  const { data: events } = await supabaseAdmin
+  const { data: events } = await supabaseAdmin()
     .from('event_sessions').select('id, name, venue, is_active')
     .order('starts_on', { ascending: false });
 
-  const { data: rows, error } = await supabaseAdmin
+  const { data: rows, error } = await supabaseAdmin()
     .from('orders')
     .select('quantity, total_amount, advance_amount, balance_amount, product_name, design_category, size, base_color, status, event_id')
     .neq('status', 'pending_payment');
@@ -43,7 +43,7 @@ export async function GET() {
     all.reduce((n, r) => n + r.advance_amount, 0) +
     all.filter((r) => r.status === 'collected').reduce((n, r) => n + r.balance_amount, 0);
 
-  const { count: clubCount } = await supabaseAdmin
+  const { count: clubCount } = await supabaseAdmin()
     .from('order_contacts').select('*', { count: 'exact', head: true }).eq('founders_club', true);
 
   return NextResponse.json({

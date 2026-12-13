@@ -3,6 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { isCounterAuthed } from '@/lib/counter-auth';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 /** Streams the raw design file (no mockup, no shirt) as a download. */
 export async function GET(req: NextRequest) {
@@ -11,7 +12,7 @@ export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token');
   if (!token) return NextResponse.json({ error: 'No token.' }, { status: 400 });
 
-  const { data: order } = await supabaseAdmin
+  const { data: order } = await supabaseAdmin()
     .from('orders').select('design_image_url, token').eq('token', token).single();
 
   if (!order?.design_image_url)

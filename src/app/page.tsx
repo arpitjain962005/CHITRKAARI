@@ -61,10 +61,10 @@ export default function Home() {
         maxSizeMB: 1.4, maxWidthOrHeight: 2048, useWebWorker: true, fileType: 'image/jpeg',
       });
       const path = `raw/${getSessionId()}/${Date.now()}.jpg`;
-      const { error: upErr } = await supabaseBrowser.storage
+      const { error: upErr } = await supabaseBrowser().storage
         .from('uploads').upload(path, compressed, { contentType: 'image/jpeg', upsert: true });
       if (upErr) throw upErr;
-      const url = supabaseBrowser.storage.from('uploads').getPublicUrl(path).data.publicUrl;
+      const url = supabaseBrowser().storage.from('uploads').getPublicUrl(path).data.publicUrl;
       setRawUrl(url); setDesignUrl(url); setAiStyle(null);
       setPreviewsLeft(Math.max(0, MAX_PREVIEWS - getAiTriesUsed()));
     } catch {

@@ -4,14 +4,24 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import { PRODUCTS, SIZES, COLORS, DESIGN_CATEGORIES } from '@/lib/constants';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
-const rzp = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-});
+let rzpClient: Razorpay | null = null;
+
+/** Lazy, for the same reason the Supabase admin client is lazy: build-time imports. */
+function rzp(): Razorpay {
+  if (rzpClient) return rzpClient;
+  const key_id = process.env.RAZORPAY_KEY_ID;
+  const key_secret = process.env.RAZORPAY_KEY_SECRET;
+  if (!key_id || !key_secret) {
+    throw new Error('Razorpay is not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.');
+  }
+  rzpClient = new Razorpay({ key_id, key_secret });
+  return rzpClient;
+}
 
 async function activeEventId() {
-  const { data } = await supabaseAdmin
+  const { data } = await supabaseAdmin()
     .from('event_sessions').select('id').eq('is_active', true).limit(1).single();
   return data?.id ?? null;
 }
@@ -37,7 +47,7 @@ export async function POST(req: NextRequest) {
     const total = product.price * qty;
     const advance = product.advance * qty;
 
-    const { data: order, error } = await supabaseAdmin
+    const { data: order, error } = await supabaseAdmin()
       .from('orders')
       .insert({
         event_id: await activeEventId(),
@@ -64,21 +74,21 @@ export async function POST(req: NextRequest) {
 
     if (error || !order) throw error;
 
-    await supabaseAdmin.from('order_contacts').insert({
+    await supabaseAdmin().from('order_contacts').insert({
       order_id: order.id,
       phone,
       instagram: b.instagram ? String(b.instagram).replace(/^@/, '').trim() || null : null,
       founders_club: b.foundersClub !== false,
     });
 
-    const rzpOrder = await rzp.orders.create({
+    const rzpOrder = await rzp().orders.create({
       amount: advance * 100,
       currency: 'INR',
       receipt: order.id,
       notes: { order_id: order.id, product: product.name, name },
     });
 
-    await supabaseAdmin.from('orders')
+    await supabaseAdmin().from('orders')
       .update({ razorpay_order_id: rzpOrder.id }).eq('id', order.id);
 
     return NextResponse.json({
