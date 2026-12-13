@@ -40,7 +40,7 @@ html, body {
                         transition-colors duration-150; }
   .segment-on  { @apply bg-surface text-ink shadow-soft; }
 
-  /* live status badge — the only amber on the page */
+  /* live status badge, the only amber on the page */
   .badge-live {
     @apply inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-amberBg
            text-amber text-2xs font-semibold uppercase;
@@ -48,7 +48,7 @@ html, body {
 
   /*
    * The single carnival detail: a perforated ticket stub.
-   * Notches are radial-gradient cut-outs in the canvas colour — no extra DOM.
+   * Notches are radial-gradient cut-outs in the canvas colour, no extra DOM.
    */
   .ticket-stub {
     background:

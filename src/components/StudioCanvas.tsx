@@ -8,16 +8,17 @@ interface Props {
   customText: string;
   busy?: boolean;
   jacket?: boolean;
+  semi?: boolean;
   onPick: () => void;
 }
 
 /**
- * Minimalist garment canvas. Flat vector tee/jacket — no photoreal mockup,
+ * Minimalist garment canvas. Flat vector tee/jacket, no photoreal mockup,
  * which is both lighter on 4G and cleaner to look at. Artwork is dragged with
  * one finger, scaled with the slider or a pinch.
  */
 export default function StudioCanvas({
-  colorHex, imageUrl, customText, busy, jacket, onPick,
+  colorHex, imageUrl, customText, busy, jacket, semi, onPick,
 }: Props) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [scale, setScale] = useState(1);
@@ -72,7 +73,8 @@ export default function StudioCanvas({
           }}
           onTouchEnd={() => { pinch.current = null; }}
           className="absolute touch-none select-none"
-          style={{ left: '35%', top: '37%', width: '30%', height: '27%' }}
+          style={{ left: '35%', top: '37%', width: '30%', height: '27%',
+                   display: semi ? 'none' : undefined }}
         >
           {imageUrl ? (
             <img src={imageUrl} alt="Your design" draggable={false}
@@ -91,7 +93,8 @@ export default function StudioCanvas({
 
         {customText && (
           <div className="absolute left-0 right-0 text-center num font-semibold"
-               style={{ top: '70%', color: light ? '#111' : '#fff', fontSize: 14, letterSpacing: '0.08em' }}>
+               style={{ top: semi ? '44%' : '70%', color: light ? '#111' : '#fff',
+                        fontSize: semi ? 22 : 14, letterSpacing: semi ? '0.1em' : '0.08em' }}>
             {customText.slice(0, 18).toUpperCase()}
           </div>
         )}

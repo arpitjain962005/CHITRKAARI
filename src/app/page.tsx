@@ -17,7 +17,7 @@ export default function Home() {
   const router = useRouter();
 
   const [step, setStep] = useState(1);
-  const [productId, setProductId] = useState(PRODUCTS[0].id);
+  const [productId, setProductId] = useState(PRODUCTS[1].id); // photo tee is the hero product
   const [colorId, setColorId] = useState<string>(COLORS[0].id);
   const [size, setSize] = useState<string>('M');
   const [qty, setQty] = useState(1);
@@ -45,13 +45,14 @@ export default function Home() {
   const advance = product.advance * qty;
   const due = total - advance;
 
-  const designCategory = aiStyle ?? (productId === 'graphic_tee' ? 'ready_graphic' : 'custom_photo');
+  const semi = product.semi === true;
+  const designCategory = semi ? 'name_number' : (aiStyle ?? 'custom_photo');
 
   const canContinue = useMemo(() => {
     if (step === 1) return true;
-    if (step === 2) return Boolean(designUrl);
+    if (step === 2) return semi ? customText.trim().length > 0 : Boolean(designUrl);
     return name.trim().length >= 2 && phone.replace(/\D/g, '').length === 10;
-  }, [step, designUrl, name, phone]);
+  }, [step, semi, designUrl, customText, name, phone]);
 
   async function handleFile(file: File) {
     setError(null); setUploading(true);
@@ -67,7 +68,7 @@ export default function Home() {
       setRawUrl(url); setDesignUrl(url); setAiStyle(null);
       setPreviewsLeft(Math.max(0, MAX_PREVIEWS - getAiTriesUsed()));
     } catch {
-      setError('Upload failed — try a smaller photo.');
+      setError('Upload failed, try a smaller photo.');
     } finally { setUploading(false); }
   }
 
@@ -85,7 +86,7 @@ export default function Home() {
       bumpAiTries(); setDesignUrl(data.url); setAiStyle(style);
       setPreviewsLeft(data.triesLeft ?? previewsLeft - 1);
     } catch (e: any) {
-      setError(e.message || 'AI is busy — try again.');
+      setError(e.message || 'AI is busy, try again.');
     } finally { setAiBusy(false); }
   }
 
@@ -147,9 +148,9 @@ export default function Home() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-[21px] font-bold tracking-[-0.02em] leading-tight">
-              Scan, customize & pick up
+              Make it. Wear it.
             </h1>
-            <p className="text-[13px] text-muted mt-1">Printed at the booth in five minutes.</p>
+            <p className="text-[13px] text-muted mt-1">Four minutes from here to wearing it.</p>
           </div>
           <span className="badge-live shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse" /> Live
@@ -243,24 +244,25 @@ export default function Home() {
               customText={customText}
               busy={aiBusy || uploading}
               jacket={product.jacket}
+              semi={semi}
               onPick={() => fileRef.current?.click()}
             />
 
             <input ref={fileRef} type="file" accept="image/*" className="hidden"
               onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])} />
 
-            <button onClick={() => fileRef.current?.click()} disabled={uploading}
+            {!semi && <button onClick={() => fileRef.current?.click()} disabled={uploading}
               className={designUrl ? 'btn-ghost w-full -mt-3' : 'btn-dark w-full -mt-3'}>
               {uploading
                 ? <><Loader2 {...ICON} className="animate-spin" /> Uploading</>
                 : <><Upload {...ICON} /> {designUrl ? 'Change photo' : 'Upload your photo'}</>}
-            </button>
+            </button>}
 
-            {rawUrl && (
+            {rawUrl && !semi && (
               <section>
                 <div className="flex items-center justify-between mb-2.5">
                   <p className="label">AI styles</p>
-                  <span className="num text-2xs text-muted">{previewsLeft}/{MAX_PREVIEWS} previews left</span>
+                  <span className="num text-2xs text-muted">{previewsLeft}/{MAX_PREVIEWS} free tries</span>
                 </div>
                 <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
                   {AI_STYLES.map((s) => (
@@ -280,7 +282,7 @@ export default function Home() {
                     className="text-2xs text-muted mt-2.5">USE ORIGINAL PHOTO</button>
                 )}
                 <p className="text-[12px] text-muted mt-3 leading-relaxed">
-                  This design is getting generated with AI — final print will be more polished.
+                  Generated with AI. The real print comes out sharper than this preview.
                 </p>
               </section>
             )}
@@ -323,14 +325,14 @@ export default function Home() {
               <span>
                 <span className="block text-[14px] font-semibold">Join the OG Founder&apos;s Club</span>
                 <span className="block text-[13px] text-muted mt-0.5 leading-relaxed">
-                  Early access and a VIP drop code when our online store launches.
+                  First look at drops and a code for the online store.
                 </span>
               </span>
             </button>
 
             <section className="card p-4 space-y-2.5">
               <Row k={`${product.name} × ${qty}`} v={`₹${total}`} />
-              <Row k={`${color.name} · ${size}`} v={aiStyle ? `${aiStyle} style` : 'Custom photo'} muted />
+              <Row k={`${color.name} · ${size}`} v={semi ? 'Name print' : aiStyle ? `${aiStyle} style` : 'Custom photo'} muted />
             </section>
           </>
         )}

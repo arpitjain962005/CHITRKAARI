@@ -218,7 +218,7 @@ function ManualModal({ onClose }: { onClose: () => void }) {
             <input className="field num" placeholder="10-digit phone" inputMode="numeric" maxLength={10}
               value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))} />
             <select className="field" value={productId} onChange={(e) => setProductId(e.target.value as any)}>
-              {PRODUCTS.map((p) => <option key={p.id} value={p.id}>{p.name} — ₹{p.price}</option>)}
+              {PRODUCTS.map((p) => <option key={p.id} value={p.id}>{p.name}, ₹{p.price}</option>)}
             </select>
             <div className="flex gap-2.5">
               <select className="field flex-1" value={color} onChange={(e) => setColor(e.target.value)}>

@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
-/** OG Founder's Club CSV — Name, Phone, Instagram, Item Bought. */
+/** OG Founder's Club CSV, Name, Phone, Instagram, Item Bought. */
 export async function GET() {
   if (!isCounterAuthed()) return NextResponse.json({ error: 'Locked' }, { status: 401 });
 

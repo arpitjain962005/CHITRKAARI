@@ -180,7 +180,7 @@ export default function TrackPage({ params }: { params: { token: string } }) {
         <div className="px-5">
           <div className="card px-4 py-3">
             <p className="text-[13.5px] leading-relaxed">
-              Grab food next door — this page updates live when{' '}
+              Grab food next door, this page updates live when{' '}
               <span className="num font-semibold">{order.token}</span> is ready.
             </p>
           </div>

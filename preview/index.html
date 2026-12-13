@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>CHITRKAARI booth preview</title>
+<meta name="claude:search" content="An interactive mobile preview of the CHITRKAARI live apparel booth. Scroll a bold streetwear landing page with sticker art, then tap through picking a tee or jacket, uploading artwork, applying AI styles, and watching a live order token countdown. Black, acid lime and crimson, heavy condensed poster type.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#FAFAF8;--surface:#fff;--hair:#E7E5E0;--ink:#0E0E0E;--muted:#6B6761;--crimson:#E02B35;--acid:#D8FF3E;--amber:#D97706;--amberbg:#FEF6EC}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.num{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.dsp{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:14px}
+.label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.btn{width:100%;height:50px;border-radius:999px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .14s}
+.btn:active{transform:scale(.98)}
+.dark{background:var(--ink);color:#fff}
+.ghost{background:#fff;border:1px solid var(--hair);font-weight:600}
+.cta{background:var(--acid);color:#0E0E0E}
+.btn[disabled]{opacity:.3;pointer-events:none}
+.land,.wrap{max-width:430px;margin:0 auto}
+.wrap{min-height:100vh;padding-bottom:160px;display:none;position:relative}
+.wrap.on{display:block}
+.land.hide{display:none}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ───────────────── LANDING ───────────────── -->
+<div class="land" id="p0">
+<style>
+.hero{background:var(--ink);color:#fff;padding:52px 24px 44px;position:relative;overflow:hidden}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--acid);font-weight:700}
+.kick i{width:6px;height:6px;border-radius:50%;background:var(--acid);animation:p 1.5s ease-in-out infinite}
+.hero h1{font-size:clamp(46px,14.5vw,64px);line-height:1.05;margin-top:26px}
+.hero h1 b{color:var(--acid);font-weight:400}
+.hero .sub{font-size:15px;line-height:1.75;color:rgba(255,255,255,.66);margin-top:24px;max-width:310px}
+.chips{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.chips span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.02em;color:rgba(255,255,255,.85)}
+.chips b{font-family:'JetBrains Mono',monospace;font-weight:700;color:#fff}
+.hero .btn{margin-top:30px}
+.stamp{position:absolute;right:18px;top:128px;width:88px;height:88px;border-radius:50%;background:var(--crimson);color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(-11deg);line-height:1.1;font-size:17px;padding:6px}
+.web{position:absolute;top:-14px;right:-14px;width:140px;height:140px;opacity:.22}
+.scrollcue{display:flex;align-items:center;gap:9px;margin-top:34px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.scrollcue i{width:20px;height:1px;background:currentColor;animation:sl 1.8s ease-in-out infinite}
+@keyframes sl{0%,100%{transform:translateX(0);opacity:.4}50%{transform:translateX(7px);opacity:1}}
+
+.mq{background:var(--acid);color:var(--ink);overflow:hidden;padding:12px 0;white-space:nowrap;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.mq div{display:inline-block;animation:sx 24s linear infinite;font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.07em;text-transform:uppercase}
+.mq span{padding:0 18px}
+@keyframes sx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.sect{padding:66px 24px}
+.sect h2{font-size:36px;line-height:1.12}
+.lead{font-size:15px;color:var(--muted);line-height:1.75;margin-top:18px;max-width:310px}
+.eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson);font-weight:700;margin-bottom:18px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+.tile{border:1px solid var(--hair);border-radius:16px;background:#fff;padding:18px 16px 18px;display:flex;flex-direction:column;min-height:186px;position:relative}
+.tile svg{width:100%;height:64px;margin-bottom:auto}
+.tile .nm{font-size:14px;font-weight:700;line-height:1.4;margin-top:16px}
+.tile .nt{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:5px}
+.tag{position:absolute;top:12px;right:12px;background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;padding:5px 9px;border-radius:7px;transform:rotate(4deg)}
+.tile:nth-child(2) .tag{background:var(--crimson);transform:rotate(-4deg)}
+.tile:nth-child(3) .tag{transform:rotate(-3deg)}
+
+.dark-sect{background:var(--ink);color:#fff;padding:66px 24px}
+.dark-sect h2{font-size:36px;line-height:1.12}
+.dark-sect h2 b{color:var(--acid);font-weight:400}
+.dark-sect p{font-size:15px;color:rgba(255,255,255,.62);line-height:1.75;margin-top:18px;max-width:300px}
+.stickers{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.sticker{width:86px;height:86px;border:1px solid rgba(255,255,255,.17);border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.035)}
+.sticker svg{width:44px;height:44px}
+.sticker:nth-child(2){transform:rotate(-6deg)}
+.sticker:nth-child(4){transform:rotate(5deg)}
+.sticker:nth-child(5){transform:rotate(-3deg)}
+.sticker:nth-child(3){border-color:var(--acid)}
+.sticker:nth-child(3) svg{stroke:var(--acid)}
+
+.steps{margin-top:38px}
+.stepr{display:flex;gap:20px;padding:26px 0;border-top:1px solid var(--hair)}
+.stepr:last-child{border-bottom:1px solid var(--hair)}
+.stepr b{font-family:'Anton',sans-serif;font-size:32px;line-height:1;color:var(--crimson);flex:none;width:46px}
+.stepr .t{font-size:16px;font-weight:700;line-height:1.4}
+.stepr .d{font-size:14px;color:var(--muted);margin-top:7px;line-height:1.7}
+
+.stats{display:flex;gap:10px;margin-top:34px}
+.stats div{flex:1;border-radius:14px;padding:18px 14px;background:var(--ink);color:#fff}
+.stats div:nth-child(2){background:var(--crimson)}
+.stats div:nth-child(3){background:var(--acid);color:var(--ink)}
+.stats b{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;display:block;letter-spacing:-.04em}
+.stats span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:9px;line-height:1.5;opacity:.75}
+
+.closer{padding:70px 24px 90px;text-align:center}
+.closer h2{font-size:44px;line-height:1.08}
+.closer p{font-size:14.5px;color:var(--muted);margin-top:18px;line-height:1.7}
+.closer .btn{margin-top:32px;height:56px;font-size:16px}
+.closer .note{font-size:11.5px;color:var(--muted);margin-top:18px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;background:var(--ink);padding:12px 16px 16px;display:none;align-items:center;gap:12px;z-index:9}
+.sticky.on{display:flex}
+.sticky .p{color:#fff;flex:none}
+.sticky .p b{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;display:block;line-height:1}
+.sticky .p span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);display:block;margin-top:5px}
+.sticky .btn{height:46px;font-size:14.5px}
+</style>
+
+<section class="hero">
+  <svg class="web" viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-width="1.2">
+    <path d="M120 0 L10 110M120 0 L35 118M120 0 L60 120M120 0 L2 72M120 0 L0 40"/>
+    <path d="M120 26 Q92 34 86 2M120 52 Q74 62 62 2M120 78 Q54 90 40 2M120 104 Q34 116 18 2"/>
+  </svg>
+  <div class="stamp dsp">5 MIN<br>FLAT</div>
+  <span class="kick"><i></i>Live at the booth</span>
+  <h1 class="dsp">Wear your<br>own art.<br><b>In 5 mins.</b></h1>
+  <p class="sub">Drop a photo. Pick a style. Walk out in it.</p>
+  <div class="chips">
+    <span>From <b>₹399</b></span><span><b>10</b> AI styles</span><span>Pay <b>50%</b> now</span>
+  </div>
+  <button class="btn cta" data-go>Build my fit →</button>
+  <div class="scrollcue"><i></i>See what we press</div>
+</section>
+
+<div class="mq"><div id="mqt"></div></div>
+
+<section class="sect">
+  <p class="eyebrow">The drop</p>
+  <h2 class="dsp">Four ways<br>to walk out<br>different</h2>
+  <p class="lead">Pressed on the spot with DTF transfers. No minimums, no waiting, no coming back tomorrow.</p>
+  <div class="grid">
+    <div class="tile">
+      <svg viewBox="0 0 100 60" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M38 8 L26 13 L16 29 L24 34 L28 26 L28 54 Q50 58 72 54 L72 26 L76 34 L84 29 L74 13 L62 8 Q50 16 38 8Z"/><path d="M38 28h24M44 36h12"/></svg>
+      <span class="tag">₹399</span>
+      <span class="nm">Name &amp; Number Tee</span><span class="nt">Your name or number, pressed on</span>
+    </div>
+    <div class="tile">
+      <svg viewBox="0 0 100 60" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M38 8 L26 13 L16 29 L24 34 L28 26 L28 54 Q50 58 72 54 L72 26 L76 34 L84 29 L74 13 L62 8 Q50 16 38 8Z"/><rect x="38" y="22" width="24" height="20" rx="2"/><circle cx="45" cy="29" r="2.5"/><path d="M38 38l7-6 6 5 5-4 6 5"/></svg>
+      <span class="tag">₹499</span>
+      <span class="nm">Full Custom Photo Tee</span><span class="nt">Your photo, restyled live</span>
+    </div>
+    <div class="tile">
+      <svg viewBox="0 0 100 60" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M40 8 L27 14 L17 30 L25 35 L30 27 L30 44 Q50 48 70 44 L70 27 L75 35 L83 30 L73 14 L60 8 L50 15Z"/><path d="M50 15v29"/><path d="M30 40h40"/></svg>
+      <span class="tag">₹899</span>
+      <span class="nm">Women&apos;s Jacket</span><span class="nt">Cropped fit</span>
+    </div>
+    <div class="tile">
+      <svg viewBox="0 0 100 60" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linejoin="round"><path d="M40 8 L27 14 L17 30 L25 35 L30 27 L30 52 Q50 56 70 52 L70 27 L75 35 L83 30 L73 14 L60 8 L50 15Z"/><path d="M50 15v37"/><path d="M27 14 L17 30 L25 35 L30 27" stroke-dasharray="2 2"/><path d="M73 14 L83 30 L75 35 L70 27" stroke-dasharray="2 2"/></svg>
+      <span class="tag">₹1299</span>
+      <span class="nm">Varsity or Denim Jacket</span><span class="nt">Unisex, heavyweight</span>
+    </div>
+  </div>
+</section>
+
+<section class="dark-sect">
+  <h2 class="dsp">Send it.<br><b>We press it.</b></h2>
+  <p>Your dog. Your band. Your group chat&apos;s worst photo. If it is on your phone, it goes on the fit.</p>
+  <div class="stickers">
+    <div class="sticker"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(32 24 24)"><path d="M20 4h8v5h-8z"/><path d="M21 9h6v13h-6z"/><path d="M22.5 12h3M22.5 16h3"/><path d="M24 22c-8 0-12 3-12 8 0 2.5 1.5 4 3 5-1.5 1-3 2.5-3 5 0 5 4 7 12 7s12-2 12-7c0-2.5-1.5-4-3-5 1.5-1 3-2.5 3-5 0-5-4-8-12-8z"/><path d="M18 30h12M20 36h8"/></g></svg></div>
+    <div class="sticker"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M7 35v-7l9-5 4 4 5-3 8 5h5c3 0 5 2 5 5v2H9a2 2 0 0 1-2-1z"/><path d="M16 24l3 3M21 21l3 3"/><path d="M7 38h36"/></svg></div>
+    <div class="sticker"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 13l9 6-3 11h-12l-3-11z"/><path d="M24 7v6M39 19l-6 1M35 38l-5-7M13 38l5-7M9 19l6 1"/></svg></div>
+    <div class="sticker"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="15" width="15" height="26" rx="3"/><rect x="18" y="8" width="7" height="7" rx="1.5"/><path d="M14 22h15"/><path d="M33 12h4M33 17h5M33 22h3"/></svg></div>
+    <div class="sticker"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 9l-6 4-4 10 4 2 3-5v18h18V20l3 5 4-2-4-10-6-4-6 5z"/><path d="M24 14v24"/><path d="M15 34h18"/></svg></div>
+    <div class="sticker"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><path d="M24 7l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></svg></div>
+  </div>
+</section>
+
+<section class="sect">
+  <p class="eyebrow">How it runs</p>
+  <h2 class="dsp">Tap, tap,<br>wear.</h2>
+  <div class="steps">
+    <div class="stepr"><b>01</b><div><p class="t">Pick your piece</p><p class="d">Tee or jacket, colour, size. Flat price, nothing added at the counter.</p></div></div>
+    <div class="stepr"><b>02</b><div><p class="t">Make it yours</p><p class="d">Drop a photo and run it through 10 AI styles, or just put your name on it.</p></div></div>
+    <div class="stepr"><b>03</b><div><p class="t">Pay half, grab a token</p><p class="d">Half on UPI holds your slot. Track it on your phone while you eat.</p></div></div>
+  </div>
+  <div class="stats">
+    <div><b>5 min</b><span>Turnaround</span></div>
+    <div><b>50%</b><span>At pickup</span></div>
+    <div><b>10</b><span>AI styles</span></div>
+  </div>
+</section>
+
+<section class="closer">
+  <h2 class="dsp">Your<br>turn.</h2>
+  <p>Ninety seconds to set up. Five to wear it.</p>
+  <button class="btn cta" data-go>Build my fit →</button>
+  <p class="note">Sample booth demo. No real payment is taken.</p>
+</section>
+</div>
+
+<div class="sticky" id="sticky">
+  <div class="p"><b>₹399+</b><span>Pay half now</span></div>
+  <button class="btn cta" data-go>Build my fit →</button>
+</div>
+
+<!-- ───────────────── FLOW ───────────────── -->
+<div class="wrap" id="flow">
+<style>
+.hdr{padding:22px 22px 16px}
+.hdr h1{font-size:30px;line-height:1.1}
+.hdr p{font-size:13.5px;color:var(--muted);margin-top:7px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;background:var(--amberbg);color:var(--amber);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;white-space:nowrap}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:p 1.5s ease-in-out infinite}
+.rail{display:flex;gap:6px;margin-top:22px}
+.rail i{height:3px;flex:1;border-radius:2px;background:var(--hair);transition:background .3s}
+.rail i.done{background:var(--ink)}.rail i.on{background:var(--crimson)}
+.pane{padding:0 22px;display:none}.pane.on{display:block;animation:rise .26s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.prod{width:100%;padding:16px;display:flex;justify-content:space-between;align-items:center;text-align:left;margin-bottom:9px;transition:border-color .15s;gap:12px}
+.prod.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.prod .nm{font-size:15px;font-weight:700;display:block;line-height:1.35}
+.prod .nt{font-size:12.5px;color:var(--muted);margin-top:4px;display:block;line-height:1.5}
+.prod .pr{font-size:15px;font-weight:700;display:block;text-align:right}
+.prod .ad{font-size:11px;color:var(--muted);margin-top:4px;display:block;text-align:right}
+.sw{display:flex;gap:16px;margin-top:14px}
+.sw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;transition:box-shadow .15s}
+.sw svg{opacity:0}.sw button.sel svg{opacity:1}
+.seg{display:flex;padding:4px;background:#F0EFEB;border-radius:999px;margin-top:10px}
+.seg button{flex:1;height:42px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);transition:all .15s}
+.seg button.sel{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(14,14,14,.1)}
+.sec{margin-top:30px}
+.canvas{position:relative;width:100%;aspect-ratio:4/5;border:1px solid var(--hair);border-radius:16px;background:#fff;overflow:hidden}
+.canvas svg.tee{position:absolute;inset:0;width:100%;height:100%}
+.art{position:absolute;left:35%;top:37%;width:30%;height:27%;display:grid;place-items:center}
+.art img{width:100%;height:100%;object-fit:contain}
+.drop{width:100%;height:100%;border:1px dashed rgba(255,255,255,.35);border-radius:9px;display:grid;place-items:center;font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.7);text-transform:uppercase;text-align:center;padding:4px}
+.gname{position:absolute;left:0;right:0;text-align:center;font-weight:700}
+.pills{display:flex;gap:9px;overflow-x:auto;margin:0 -22px;padding:0 22px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:all .15s}
+.pills button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fine{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+.field{width:100%;height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--hair);background:#fff;font-size:15px;font-family:inherit;outline:none}
+.field:focus{border-color:var(--ink)}
+.chk{width:100%;padding:16px;display:flex;gap:13px;text-align:left;align-items:flex-start;margin-top:26px}
+.box{width:21px;height:21px;border-radius:7px;border:1px solid var(--hair);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.box.on{background:var(--ink);border-color:var(--ink)}
+.box svg{opacity:0}.box.on svg{opacity:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:14px;line-height:1.6}
+.stub{background:radial-gradient(circle at left center,var(--canvas) 8px,transparent 8.5px),radial-gradient(circle at right center,var(--canvas) 8px,transparent 8.5px),#fff;border:1px solid var(--hair);border-radius:16px;padding:22px}
+.perf{height:1px;margin:22px 0;background-image:linear-gradient(to bottom,var(--hair) 50%,transparent 50%);background-size:1px 7px;background-repeat:repeat-y}
+.stage{display:flex;gap:15px;padding-bottom:26px;position:relative}
+.stage:last-child{padding-bottom:0}
+.stage .line{position:absolute;left:11px;top:25px;bottom:0;width:1px;background:var(--hair)}
+.stage.done .line{background:var(--ink)}
+.bul{width:23px;height:23px;border-radius:50%;border:1px solid var(--hair);background:#fff;display:grid;place-items:center;flex:none;position:relative;z-index:1}
+.stage.done .bul{background:var(--ink);border-color:var(--ink)}
+.stage.on .bul{background:var(--crimson);border-color:var(--crimson)}
+.bul span{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.stage.on .bul span{background:#fff;animation:p 1.4s ease-in-out infinite}
+.bul svg{display:none}.stage.done .bul svg{display:block}.stage.done .bul span{display:none}
+.stage .t{font-size:15.5px;font-weight:700;line-height:1.4}
+.stage.todo .t{font-weight:400;color:var(--muted)}
+.stage .s{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.stage.todo .s{display:none}
+.addons{display:flex;gap:11px;overflow-x:auto;padding:4px 22px;margin:0 -22px;scrollbar-width:none}
+.addons::-webkit-scrollbar{display:none}
+.addons .card{padding:17px;width:172px;flex:none}
+.bar{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:0 auto;border-top:1px solid var(--hair);background:rgba(250,250,248,.95);backdrop-filter:blur(18px);padding:13px 22px 18px}
+.bar .tot{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:12px}
+.bar .tot b{color:var(--ink);font-weight:700}
+.acts{display:flex;gap:10px}
+</style>
+
+<div class="hdr">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+    <div><h1 class="dsp">Make it yours</h1><p>Four minutes from here to wearing it.</p></div>
+    <span class="badge"><i></i>Live</span>
+  </div>
+  <div class="rail"><i id="r1"></i><i id="r2"></i><i id="r3"></i></div>
+  <p class="label" style="margin-top:12px" id="stepname">1/3 · Apparel &amp; fit</p>
+</div>
+
+<div class="pane on" id="p1">
+  <div id="prods"></div>
+  <div class="sec">
+    <p class="label">Colour · <span style="text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600" id="cname">Jet Black</span></p>
+    <div class="sw" id="sw"></div>
+  </div>
+  <div class="sec"><p class="label">Size</p><div class="seg" id="sizes"></div></div>
+  <div class="sec"><p class="label">Quantity</p><div class="seg" id="qtys"></div></div>
+</div>
+
+<div class="pane" id="p2">
+  <div class="canvas">
+    <svg class="tee" viewBox="0 0 400 500"><path id="teepath" d="" fill="#141414" stroke="rgba(14,14,14,.9)" stroke-width="1.5"/></svg>
+    <div class="art" id="art"><div class="drop" id="drop">Tap to upload</div></div>
+    <div class="gname num" id="gname"></div>
+  </div>
+  <div style="margin-top:16px" id="uploadrow"><button class="btn dark" id="upload">Upload your photo</button></div>
+  <div class="sec" id="stylebox" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <p class="label">10 AI styles</p><span class="num" style="font-size:11px;color:var(--muted)" id="tries">3/3 free tries</span>
+    </div>
+    <div class="pills" id="pills"></div>
+    <p class="fine">Generated with AI. The real print comes out sharper than this preview.</p>
+  </div>
+  <div class="sec">
+    <p class="label" style="margin-bottom:10px" id="textlabel">Name or number <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></p>
+    <input class="field num" id="gtext" maxlength="18" placeholder="ARPIT 07" style="text-transform:uppercase">
+  </div>
+</div>
+
+<div class="pane" id="p3">
+  <div><p class="label" style="margin-bottom:10px">First name</p><input class="field" id="fname" placeholder="Adyasha" value="Adyasha"></div>
+  <div style="margin-top:16px"><p class="label" style="margin-bottom:10px">WhatsApp number</p><input class="field num" id="fphone" inputmode="numeric" maxlength="10" value="9876543210"></div>
+  <div style="margin-top:16px"><p class="label" style="margin-bottom:10px">Instagram <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></p><input class="field" id="fig" placeholder="@handle"></div>
+  <button class="card chk" id="club">
+    <span class="box on" id="cbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span><span style="font-size:14.5px;font-weight:700;display:block">Join the OG Founder&apos;s Club</span>
+    <span style="font-size:13px;color:var(--muted);display:block;margin-top:5px;line-height:1.65">First look at drops and a code for the online store.</span></span>
+  </button>
+  <div class="card" style="padding:17px;margin-top:26px">
+    <div class="row"><span id="sumA"></span><span class="num" style="font-weight:700" id="sumB"></span></div>
+    <div class="row" style="margin-top:11px;color:var(--muted)"><span id="sumC"></span><span class="num" id="sumD"></span></div>
+  </div>
+</div>
+
+<div class="pane" id="p4">
+  <div class="stub">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+      <div><p class="label">Token</p><p class="num" style="font-size:44px;font-weight:700;line-height:1;margin-top:8px" id="tok">A21</p>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px" id="tname">Adyasha</p></div>
+      <span class="badge"><i></i><span id="tstatus">Printing</span></span>
+    </div>
+    <div class="perf"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div><p class="label" id="wlabel">Est. wait</p><p class="num" style="font-size:28px;font-weight:700;line-height:1;margin-top:8px" id="clock">04:00</p></div>
+      <p style="font-size:13px;color:var(--muted)"><span class="num">2</span> ahead of you</p>
+    </div>
+  </div>
+  <div style="margin-top:30px" id="stages"></div>
+  <div class="card" style="padding:17px;margin-top:10px">
+    <div class="row"><span style="color:var(--muted)" id="tprod"></span><span id="tvar"></span></div>
+    <div style="height:1px;background:var(--hair);margin:12px 0"></div>
+    <div class="row"><span style="color:var(--muted)">Paid</span><span class="num" id="tpaid"></span></div>
+    <div class="row" style="margin-top:9px"><span style="color:var(--muted)">Due at pickup</span><span class="num" style="font-weight:700" id="tdue"></span></div>
+  </div>
+  <div class="card" style="padding:14px 17px;margin-top:26px"><p style="font-size:13.5px;line-height:1.7">Go eat. This page updates itself when <span class="num" style="font-weight:700" id="tok2">A21</span> is ready.</p></div>
+  <p class="label" style="margin:26px 0 12px">More from the booth</p>
+  <div class="addons">
+    <div class="card"><p style="font-size:14px;font-weight:700">Custom Photo Diary</p><p style="font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5">Your photos, bound</p><p class="num" style="font-size:14px;font-weight:700;margin-top:14px">₹349</p></div>
+    <div class="card"><p style="font-size:14px;font-weight:700">Minimal Desk Plaque</p><p style="font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5">Name or quote</p><p class="num" style="font-size:14px;font-weight:700;margin-top:14px">₹399</p></div>
+    <div class="card"><p style="font-size:14px;font-weight:700">Story Tag Offer</p><p style="font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5">₹100 off next drop</p><p class="num" style="font-size:14px;font-weight:700;margin-top:14px;color:var(--crimson)">−₹100</p></div>
+  </div>
+  <div style="margin-top:30px"><button class="btn ghost" id="restart">Start over</button></div>
+</div>
+
+<div class="bar" id="bar">
+  <div class="tot"><span>Total <b class="num" id="bT"></b></span><span>Due now <b class="num" id="bN"></b></span><span>At pickup <b class="num" id="bP"></b></span></div>
+  <div class="acts">
+    <button class="btn ghost" id="back" style="width:92px;flex:none;display:none">Back</button>
+    <button class="btn dark" id="next">Continue →</button>
+  </div>
+</div>
+</div>
+
+<script>
+const PRODUCTS=[
+ {id:'name_tee',name:'Name & Number Tee',note:'Your name or number, pressed on',price:399,adv:200,jacket:false,semi:true},
+ {id:'photo_tee',name:'Full Custom Photo Tee',note:'Your photo, restyled live',price:499,adv:250,jacket:false},
+ {id:'womens_jacket',name:"Women's Jacket",note:'Cropped fit',price:899,adv:450,jacket:true},
+ {id:'varsity',name:'Varsity or Denim Jacket',note:'Unisex, heavyweight',price:1299,adv:650,jacket:true}];
+const COLORS=[{id:'black',name:'Jet Black',hex:'#141414'},{id:'white',name:'Crisp White',hex:'#FFFFFF'},
+ {id:'lavender',name:'Lavender',hex:'#C9C3E6'},{id:'beige',name:'Sand Beige',hex:'#DCCFBC'}];
+const SIZES=['S','M','L','XL'],QTYS=[1,2,3];
+const STYLES=[{id:'anime',label:'Anime',f:'saturate(1.9) contrast(1.35)'},{id:'cutify',label:'Cutify',f:'saturate(1.4) brightness(1.15) hue-rotate(-12deg)'},
+ {id:'glorify',label:'Glorify',f:'sepia(.45) saturate(1.6) contrast(1.25)'},{id:'negative',label:'Negative',f:'invert(1) grayscale(.35) contrast(1.4)'},
+ {id:'sketch',label:'Sketch',f:'grayscale(1) contrast(1.75) brightness(1.05)'},{id:'graffiti',label:'Graffiti',f:'saturate(2.2) hue-rotate(25deg) contrast(1.3)'},
+ {id:'retro',label:'Retro',f:'sepia(.6) saturate(1.5) contrast(1.15)'},{id:'y2k',label:'Y2K',f:'saturate(1.7) brightness(1.1) hue-rotate(170deg)'},
+ {id:'comic',label:'Comic',f:'contrast(1.7) saturate(1.9)'},{id:'noir',label:'Noir',f:'grayscale(1) contrast(1.95) brightness(.92)'}];
+const STAGES=[['Artwork in','You are in the queue'],['Press heating','Getting to 175°C'],['Pressing','Your design is going on now'],['Folding it up','Checked and bagged'],['Ready','Grab it at the pickup window']];
+const DEMO='data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#F3E9DC"/><circle cx="100" cy="78" r="42" fill="#E8B07A"/><path d="M58 76a42 42 0 0 1 84 0c0-34-18-48-42-48S58 42 58 76z" fill="#2B2118"/><circle cx="85" cy="78" r="5" fill="#2B2118"/><circle cx="115" cy="78" r="5" fill="#2B2118"/><path d="M88 96q12 9 24 0" stroke="#2B2118" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 186c0-33 27-60 60-60s60 27 60 60z" fill="#E02B35"/></svg>');
+const TEE='M166 70 L118 88 L72 152 L58 198 L112 224 L128 192 L128 428 Q200 440 272 428 L272 192 L288 224 L342 198 L328 152 L282 88 L234 70 Q200 102 166 70 Z';
+const JKT='M168 70 L118 88 L74 152 L60 198 L114 224 L130 192 L130 428 Q200 440 270 428 L270 192 L286 224 L340 198 L326 152 L282 88 L232 70 L200 104 Z';
+let S={step:1,p:1,c:0,size:'M',qty:1,art:false,style:null,tries:3,club:true,text:''};
+const $=i=>document.getElementById(i);
+const prod=()=>PRODUCTS[S.p], col=()=>COLORS[S.c];
+const totals=()=>{const p=prod();return{t:p.price*S.qty,a:p.adv*S.qty,d:(p.price-p.adv)*S.qty}};
+
+function renderProducts(){$('prods').innerHTML=PRODUCTS.map((p,i)=>
+ `<button class="card prod ${i===S.p?'sel':''}" data-i="${i}"><span><span class="nm">${p.name}</span><span class="nt">${p.note}</span></span>
+  <span><span class="pr num">₹${p.price}</span><span class="ad num">₹${p.adv} now</span></span></button>`).join('');
+ $('prods').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.p=+b.dataset.i;renderProducts();sync()})}
+function renderSw(){$('sw').innerHTML=COLORS.map((c,i)=>
+ `<button data-i="${i}" class="${i===S.c?'sel':''}" style="background:${c.hex};${i===S.c?'box-shadow:0 0 0 2px var(--canvas),0 0 0 4px #0E0E0E':''}" aria-label="${c.name}">
+   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${c.id==='black'?'#fff':'#0E0E0E'}" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></button>`).join('');
+ $('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.c=+b.dataset.i;renderSw();$('cname').textContent=col().name;sync()})}
+function renderSeg(){
+ $('sizes').innerHTML=SIZES.map(s=>`<button data-s="${s}" class="${s===S.size?'sel':''}">${s}</button>`).join('');
+ $('sizes').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.size=b.dataset.s;renderSeg()});
+ $('qtys').innerHTML=QTYS.map(q=>`<button data-q="${q}" class="num ${q===S.qty?'sel':''}">${q===3?'3+':q}</button>`).join('');
+ $('qtys').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.qty=+b.dataset.q;renderSeg();sync()})}
+function renderPills(){$('pills').innerHTML=STYLES.map(s=>`<button data-s="${s.id}" class="${S.style===s.id?'sel':''}">${s.label}</button>`).join('');
+ $('pills').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   if(S.tries<=0)return;const st=STYLES.find(x=>x.id===b.dataset.s);
+   if(S.style!==st.id)S.tries--;
+   S.style=st.id;const img=$('art').querySelector('img');if(img)img.style.filter=st.f;
+   $('tries').textContent=S.tries+'/3 free tries';renderPills()})}
+
+function paintCanvas(){const p=prod(),c=col(),light=c.id!=='black';
+ const path=$('teepath');path.setAttribute('d',p.jacket?JKT:TEE);path.setAttribute('fill',c.hex);
+ path.setAttribute('stroke',light?'rgba(14,14,14,.16)':'rgba(14,14,14,.9)');
+ const d=$('drop');if(d){d.style.borderColor=light?'rgba(14,14,14,.22)':'rgba(255,255,255,.35)';d.style.color=light?'#6B6761':'rgba(255,255,255,.7)'}
+ const g=$('gname');g.style.color=light?'#0E0E0E':'#fff';
+ if(p.semi){g.style.top='44%';g.style.fontSize='22px';g.style.letterSpacing='.1em'}
+ else{g.style.top='70%';g.style.fontSize='14px';g.style.letterSpacing='.08em'}}
+
+function applyMode(){const p=prod();
+ $('uploadrow').style.display=p.semi?'none':'block';
+ $('art').style.display=p.semi?'none':'grid';
+ $('stylebox').style.display=(!p.semi&&S.art)?'block':'none';
+ $('textlabel').innerHTML=p.semi?'Name or number <span style="text-transform:none;letter-spacing:0;font-weight:400">(required)</span>'
+   :'Name or number <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span>'}
+
+function sync(){const t=totals();
+ $('bT').textContent='₹'+t.t;$('bN').textContent='₹'+t.a;$('bP').textContent='₹'+t.d;
+ ['r1','r2','r3'].forEach((id,i)=>{const n=i+1;$(id).className=n<S.step?'done':n===S.step?'on':''});
+ $('stepname').innerHTML=S.step>3?'Live order':`${S.step}/3 · ${['Apparel & fit','Studio','Checkout'][S.step-1]}`;
+ $('back').style.display=S.step>1&&S.step<4?'inline-flex':'none';
+ $('bar').style.display=S.step>3?'none':'block';
+ const n=$('next');
+ if(S.step===3){n.className='btn cta';n.innerHTML='Pay <span class="num">₹'+t.a+'</span> and start printing →'}
+ else{n.className='btn dark';n.textContent='Continue →'}
+ n.disabled=(S.step===2&&(prod().semi?!S.text.trim():!S.art));
+ $('sumA').textContent=prod().name+' × '+S.qty;$('sumB').textContent='₹'+t.t;
+ $('sumC').textContent=col().name+' · '+S.size;
+ $('sumD').textContent=prod().semi?'Name print':(S.style?S.style+' style':'Custom photo');
+ applyMode();paintCanvas()}
+
+function show(step){S.step=step;[1,2,3,4].forEach(i=>$('p'+i).classList.toggle('on',i===step));sync();window.scrollTo(0,0)}
+$('upload').onclick=()=>{S.art=true;$('art').innerHTML='<img src="'+DEMO+'" alt="demo artwork">';
+ $('upload').className='btn ghost';$('upload').textContent='Change photo';renderPills();sync()};
+$('drop').onclick=()=>$('upload').click();
+$('gtext').oninput=e=>{S.text=e.target.value;$('gname').textContent=e.target.value.toUpperCase();sync()};
+$('club').onclick=()=>{S.club=!S.club;$('cbox').classList.toggle('on',S.club)};
+$('back').onclick=()=>show(S.step-1);
+$('next').onclick=()=>{if(S.step<3)return show(S.step+1);startTracker()};
+$('restart').onclick=()=>{S={step:1,p:1,c:0,size:'M',qty:1,art:false,style:null,tries:3,club:true,text:''};
+ $('art').innerHTML='<div class="drop" id="drop">Tap to upload</div>';$('drop').onclick=()=>$('upload').click();
+ $('upload').className='btn dark';$('upload').textContent='Upload your photo';
+ $('gtext').value='';$('gname').textContent='';$('tries').textContent='3/3 free tries';
+ renderProducts();renderSw();renderSeg();$('cname').textContent=col().name;
+ clearInterval(TIMER);clearInterval(ADV);show(1)};
+
+let TIMER,ADV,stage=1,secs=240;
+function paintStages(){$('stages').innerHTML=STAGES.map((s,i)=>{const n=i+1;
+ const cls=stage>n?'done':stage===n?'on':'todo';
+ return `<div class="stage ${cls}">${i<4?'<span class="line"></span>':''}
+ <span class="bul"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span></span></span>
+ <div><p class="t">${s[0]}</p><p class="s">${s[1]}</p></div></div>`}).join('')}
+function startTracker(){const t=totals(),nm=($('fname').value||'A').trim();
+ const tok=(nm[0]||'A').toUpperCase()+'21';
+ $('tok').textContent=tok;$('tok2').textContent=tok;$('tname').textContent=nm;
+ $('tprod').textContent=prod().name+' × '+S.qty;$('tvar').textContent=col().name+' · '+S.size;
+ $('tpaid').textContent='₹'+t.a;$('tdue').textContent='₹'+t.d;
+ stage=1;secs=240;paintStages();show(4);
+ clearInterval(TIMER);TIMER=setInterval(()=>{secs=Math.max(0,secs-1);
+  $('clock').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0')},1000);
+ clearInterval(ADV);ADV=setInterval(()=>{if(stage>=5){clearInterval(ADV);clearInterval(TIMER);
+   $('tstatus').textContent='Ready';$('wlabel').textContent='Status';$('clock').textContent='Ready';return}
+  stage++;paintStages()},4000)}
+
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ $('p0').classList.add('hide');$('sticky').classList.remove('on');$('flow').classList.add('on');window.scrollTo(0,0)});
+addEventListener('scroll',()=>{if(!$('p0').classList.contains('hide'))
+ $('sticky').classList.toggle('on',scrollY>560)});
+$('mqt').textContent='Wear your own art ✦ 10 AI styles ✦ 5 minute press ✦ Pay half now ✦ Live token ✦ '.repeat(4);
+renderProducts();renderSw();renderSeg();paintStages();sync();
+</script>
+</body>
+</html>
